@@ -1,0 +1,8 @@
+module com.example.proyecto_doryn_eft_dsy1102 {
+    requires javafx.controls;
+    requires javafx.fxml;
+
+
+    opens com.example.proyecto_doryn_eft_dsy1102 to javafx.fxml;
+    exports com.example.proyecto_doryn_eft_dsy1102;
+}
