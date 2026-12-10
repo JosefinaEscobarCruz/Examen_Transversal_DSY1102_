@@ -6,5 +6,6 @@ module com.example.proyecto_doryn_eft_dsy1102 {
 
 
     opens com.example.proyecto_doryn_eft_dsy1102 to javafx.fxml;
+    opens com.example.proyecto_doryn_eft_dsy1102.controller to javafx.fxml;
     exports com.example.proyecto_doryn_eft_dsy1102;
 }

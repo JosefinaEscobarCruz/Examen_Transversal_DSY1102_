@@ -1,0 +1,154 @@
+package com.example.proyecto_doryn_eft_dsy1102.controller;
+
+import com.example.proyecto_doryn_eft_dsy1102.model.CadenaGimnasios;
+import com.example.proyecto_doryn_eft_dsy1102.model.GimnasioIndependiente;
+import com.example.proyecto_doryn_eft_dsy1102.model.RegistroGimnasio;
+import com.example.proyecto_doryn_eft_dsy1102.repository.Repository;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.collections.transformation.FilteredList;
+import javafx.collections.transformation.SortedList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.Label;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+
+import java.util.List;
+import java.util.Locale;
+import java.util.Optional;
+
+public class MainController {
+    private static final Locale LOCALE_CL = Locale.forLanguageTag("es-CL");
+
+    @FXML private TextField txtBuscar;
+    @FXML private ComboBox<String> cbTipo;
+    @FXML private TableView<RegistroGimnasio> tablaGimnasios;
+    @FXML private TableColumn<RegistroGimnasio, String> colCodigo;
+    @FXML private TableColumn<RegistroGimnasio, String> colNombre;
+    @FXML private TableColumn<RegistroGimnasio, String> colTipo;
+    @FXML private TableColumn<RegistroGimnasio, String> colPropietario;
+    @FXML private TableColumn<RegistroGimnasio, String> colEstado;
+    @FXML private TableColumn<RegistroGimnasio, String> colMensualidad;
+    @FXML private Button btnEliminar;
+    @FXML private Label lblMensaje;
+
+    private final ObservableList<RegistroGimnasio> gimnasios = FXCollections.observableArrayList();
+    private FilteredList<RegistroGimnasio> gimnasiosFiltrados;
+    private Repository repository;
+
+    @FXML
+    private void initialize() {
+        cbTipo.setItems(FXCollections.observableArrayList(
+                "Todos", "Gimnasio Independiente", "Cadena de Gimnasios"));
+        cbTipo.setValue("Todos");
+
+        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().gimnasio().getCodigo()));
+        colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().gimnasio().getNombreComercial()));
+        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().gimnasio().getTipo()));
+        colPropietario.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().propietario().getNombre()));
+        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().gimnasio().getEstado()));
+        colMensualidad.setCellValueFactory(c -> new SimpleStringProperty(
+                formatearMensualidad(calcularMensualidad(c.getValue()))));
+
+        gimnasiosFiltrados = new FilteredList<>(gimnasios, registro -> true);
+        SortedList<RegistroGimnasio> gimnasiosOrdenados = new SortedList<>(gimnasiosFiltrados);
+        gimnasiosOrdenados.comparatorProperty().bind(tablaGimnasios.comparatorProperty());
+        tablaGimnasios.setItems(gimnasiosOrdenados);
+        tablaGimnasios.setPlaceholder(new Label("No hay gimnasios para mostrar."));
+        btnEliminar.disableProperty().bind(tablaGimnasios.getSelectionModel().selectedItemProperty().isNull());
+
+        txtBuscar.textProperty().addListener((observable, anterior, actual) -> aplicarFiltros());
+        cbTipo.valueProperty().addListener((observable, anterior, actual) -> aplicarFiltros());
+        cargarTabla();
+    }
+
+    public void setRepository(Repository repository) {
+        this.repository = repository;
+        cargarTabla();
+    }
+
+    public void cargarTabla() {
+        if (repository == null) {
+            gimnasios.clear();
+            mostrarMensaje("Repository pendiente de conectar.");
+            return;
+        }
+        try {
+            List<RegistroGimnasio> lista = repository.listarGimnasios();
+            gimnasios.setAll(lista);
+            aplicarFiltros();
+            mostrarMensaje(lista.size() + " gimnasios cargados.");
+        } catch (RuntimeException e) {
+            mostrarMensaje("No fue posible cargar los gimnasios: " + e.getMessage());
+        }
+    }
+
+    private void aplicarFiltros() {
+        String tipo = cbTipo.getValue();
+        String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase();
+
+        gimnasiosFiltrados.setPredicate(registro -> {
+            String codigo = registro.gimnasio().getCodigo().toLowerCase();
+            String nombrePropietario = registro.propietario().getNombre().toLowerCase();
+            boolean coincideBusqueda = texto.isEmpty()
+                    || codigo.contains(texto)
+                    || nombrePropietario.contains(texto);
+            boolean coincideTipo = tipo == null || "Todos".equals(tipo)
+                    || ("Gimnasio Independiente".equals(tipo)
+                    && registro.gimnasio() instanceof GimnasioIndependiente)
+                    || ("Cadena de Gimnasios".equals(tipo)
+                    && registro.gimnasio() instanceof CadenaGimnasios);
+            return coincideBusqueda && coincideTipo;
+        });
+    }
+
+    @FXML
+    private void onEliminar() {
+        RegistroGimnasio seleccionado = tablaGimnasios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Selecciona un gimnasio para eliminar.");
+            return;
+        }
+        if (repository == null) {
+            mostrarMensaje("Repository pendiente de conectar.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar eliminación");
+        confirmacion.setHeaderText("Eliminar " + seleccionado.gimnasio().getNombreComercial());
+        confirmacion.setContentText("¿Deseas eliminar el gimnasio "
+                + seleccionado.gimnasio().getCodigo() + "?");
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            try {
+                repository.eliminarGimnasio(seleccionado.gimnasio().getCodigo());
+                cargarTabla();
+                mostrarMensaje("Gimnasio eliminado correctamente.");
+            } catch (RuntimeException e) {
+                mostrarMensaje("No fue posible eliminar el gimnasio: " + e.getMessage());
+            }
+        }
+    }
+
+    private int calcularMensualidad(RegistroGimnasio registro) {
+        if (repository == null) {
+            return registro.gimnasio().calcularMensualidad();
+        }
+        return repository.calcularMensualidad(registro);
+    }
+
+    private String formatearMensualidad(int mensualidad) {
+        return String.format(LOCALE_CL, "$%,d", mensualidad);
+    }
+
+    private void mostrarMensaje(String mensaje) {
+        lblMensaje.setText(mensaje);
+    }
+}

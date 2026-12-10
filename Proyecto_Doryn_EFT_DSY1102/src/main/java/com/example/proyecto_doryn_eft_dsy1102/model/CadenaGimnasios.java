@@ -16,6 +16,5 @@ public class CadenaGimnasios extends Gimnasio {
     public boolean isAdministracionCentralizada() { return administracionCentralizada; }
     public void setAdministracionCentralizada(boolean v) { administracionCentralizada=v; }
     @Override public String getTipo() { return TIPO; }
-    // R4 se aplica en Repository, no en el cálculo base.
     @Override public int calcularMensualidad() { return 90000 + (sucursales-1)*20000 + (cantidadPlanes-1)*10000; }
 }
