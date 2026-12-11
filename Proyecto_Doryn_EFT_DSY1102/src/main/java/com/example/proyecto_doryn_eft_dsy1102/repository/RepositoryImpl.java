@@ -5,15 +5,21 @@ import com.example.proyecto_doryn_eft_dsy1102.dao.GimnasioMySQLDAO;
 import com.example.proyecto_doryn_eft_dsy1102.dao.PersistenciaException;
 import com.example.proyecto_doryn_eft_dsy1102.model.RegistroGimnasio;
 
+import com.example.proyecto_doryn_eft_dsy1102.dao.PropietarioDAO;
+import com.example.proyecto_doryn_eft_dsy1102.dao.PropietarioMySQLDAO;
+import com.example.proyecto_doryn_eft_dsy1102.model.Propietario;
+
 import java.util.List;
 import java.util.Optional;
 
 public class RepositoryImpl implements Repository {
 
     private final GimnasioDAO gimnasioDAO;
+    private final PropietarioDAO propietarioDAO;
 
     public RepositoryImpl() {
         this.gimnasioDAO = new GimnasioMySQLDAO();
+        this.propietarioDAO = new PropietarioMySQLDAO();
     }
     @Override
     public List<RegistroGimnasio> listarGimnasios() {
@@ -82,5 +88,14 @@ public class RepositoryImpl implements Repository {
         }
 
         return mensualidadBase;
+    }
+    @Override
+    public List<Propietario> listarPropietarios() {
+        try {
+            return propietarioDAO.obtenerTodos();
+        } catch (PersistenciaException e) {
+            throw new IllegalStateException(
+                    "No fue posible cargar los propietarios.", e);
+        }
     }
 }
