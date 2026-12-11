@@ -39,6 +39,8 @@
     </TableView>
 
     <HBox spacing="12" alignment="CENTER_LEFT">
+        <Button text="Agregar gimnasio" onAction="#onAgregar"/>
+        <Button text="Editar gimnasio" onAction="#onEditar"/>
         <Button fx:id="btnEliminar" text="Eliminar gimnasio" onAction="#onEliminar" styleClass="danger-button"/>
         <Label fx:id="lblMensaje" text="" styleClass="status-message" HBox.hgrow="ALWAYS"/>
     </HBox>

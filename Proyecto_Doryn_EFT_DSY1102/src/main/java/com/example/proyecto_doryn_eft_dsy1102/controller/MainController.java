@@ -18,6 +18,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.stage.Stage;
+import javafx.stage.Modality;
 
 import java.util.List;
 import java.util.Locale;
@@ -150,5 +155,78 @@ public class MainController {
 
     private void mostrarMensaje(String mensaje) {
         lblMensaje.setText(mensaje);
+    }
+
+    @FXML
+    private void onAgregar() {
+        abrirFormulario(null);
+    }
+
+    @FXML
+    private void onEditar() {
+
+        RegistroGimnasio seleccionado =
+                tablaGimnasios.getSelectionModel()
+                        .getSelectedItem();
+
+        if (seleccionado == null) {
+            mostrarMensaje(
+                    "Seleccione un gimnasio para editar.");
+            return;
+        }
+
+        abrirFormulario(seleccionado);
+    }
+
+    private void abrirFormulario(RegistroGimnasio registro) {
+
+        if (repository == null) {
+            mostrarMensaje("Repository pendiente de conectar.");
+            return;
+        }
+
+        try {
+
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/com/example/proyecto_doryn_eft_dsy1102/gimnasio-form.fxml"
+                    )
+            );
+
+            Parent vista = loader.load();
+
+            GimnasioFormController controlador =
+                    loader.getController();
+
+            controlador.configurarFormulario(
+                    repository,
+                    repository.listarPropietarios(),
+                    registro
+            );
+
+            Stage ventana = new Stage();
+
+            ventana.setTitle(registro == null
+                    ? "Registrar gimnasio"
+                    : "Editar gimnasio");
+
+            ventana.initModality(Modality.WINDOW_MODAL);
+
+            ventana.initOwner(
+                    tablaGimnasios.getScene().getWindow());
+
+            ventana.setScene(new Scene(vista));
+
+            ventana.showAndWait();
+
+            cargarTabla();
+            tablaGimnasios.refresh();
+
+        } catch (Exception e) {
+
+            mostrarMensaje(
+                    "No fue posible abrir el formulario: "
+                            + e.getMessage());
+        }
     }
 }
