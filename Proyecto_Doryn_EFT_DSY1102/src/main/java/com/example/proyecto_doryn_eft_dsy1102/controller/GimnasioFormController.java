@@ -222,22 +222,15 @@ public class GimnasioFormController {
                 );
             }
             if (registroOriginal != null) {
-
-                switch (registroOriginal.gimnasio().getEstado().toString()
-                        .toUpperCase(java.util.Locale.ROOT)) {
-
-                    case "ACTIVO" -> gimnasio.activar();
-
-                    case "SUSPENDIDO" -> {
+                switch (registroOriginal.gimnasio().getEstado()) {
+                    case "Activo" -> gimnasio.activar();
+                    case "Suspendido" -> {
                         gimnasio.activar();
                         gimnasio.suspender();
                     }
-
-                    case "BAJA" -> gimnasio.darDeBaja();
-
-                    case "PENDIENTE" -> {
+                    case "Dado de baja" -> gimnasio.darDeBaja();
+                    case "Pendiente de aprobación" -> {
                     }
-
                     default -> throw new IllegalStateException(
                             "Estado del gimnasio desconocido.");
                 }
