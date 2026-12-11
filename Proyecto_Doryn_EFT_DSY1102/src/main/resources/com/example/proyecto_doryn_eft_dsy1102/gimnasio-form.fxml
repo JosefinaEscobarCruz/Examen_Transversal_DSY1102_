@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.example.proyecto_doryn_eft_dsy1102.controller.GimnasioFormController"
+            fitToWidth="true"
+            prefWidth="650"
+            prefHeight="750"
+            stylesheets="@doryn.css">
+
+    <content>
+        <VBox spacing="12">
+
+            <padding>
+                <Insets top="20" right="25"
+                        bottom="20" left="25"/>
+            </padding>
+
+            <Label text="DORYN"
+                   style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+
+            <Label fx:id="lblTitulo"
+                   text="Registro de gimnasio"
+                   style="-fx-font-size: 20px;"/>
+
+            <Separator/>
+
+            <Label text="Información general"
+                   style="-fx-font-weight: bold;"/>
+
+            <Label text="Código"/>
+            <TextField fx:id="txtCodigo"
+                       promptText="Código del gimnasio"/>
+
+            <Label text="Nombre comercial"/>
+            <TextField fx:id="txtNombre"
+                       promptText="Nombre del gimnasio"/>
+
+            <Label text="Dirección"/>
+            <TextField fx:id="txtDireccion"/>
+
+            <Label text="Correo de contacto"/>
+            <TextField fx:id="txtCorreo"/>
+
+            <Label text="Teléfono"/>
+            <TextField fx:id="txtTelefono"/>
+
+            <Label text="Fecha de incorporación"/>
+            <DatePicker fx:id="dpFecha"
+                        maxWidth="Infinity"/>
+
+            <Label text="Propietario"/>
+            <ComboBox fx:id="cmbPropietario"
+                      promptText="Seleccionar propietario"
+                      maxWidth="Infinity"/>
+
+            <Label text="Tipo de gimnasio"/>
+            <ComboBox fx:id="cmbTipo"
+                      promptText="Seleccionar tipo"
+                      maxWidth="Infinity"/>
+
+            <Separator/>
+
+            <VBox fx:id="panelIndependiente"
+                  spacing="8">
+
+                <Label text="Gimnasio independiente"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="Superficie (m²)"/>
+                <TextField fx:id="txtSuperficie"/>
+
+                <Label text="Capacidad máxima"/>
+                <TextField fx:id="txtCapacidad"/>
+
+            </VBox>
+
+            <VBox fx:id="panelCadena"
+                  spacing="8">
+
+                <Label text="Cadena de gimnasios"
+                       style="-fx-font-weight: bold;"/>
+
+                <Label text="Cantidad de sucursales"/>
+                <TextField fx:id="txtSucursales"/>
+
+                <Label text="Cantidad de planes"/>
+                <TextField fx:id="txtPlanes"/>
+
+                <CheckBox fx:id="chkCentralizada"
+                          text="Administración centralizada"/>
+
+            </VBox>
+
+            <Separator/>
+
+            <Label fx:id="lblError"
+                   wrapText="true"
+                   style="-fx-text-fill: #dc2626;"/>
+
+            <HBox spacing="10" alignment="CENTER_RIGHT">
+
+                <Button fx:id="btnCancelar"
+                        text="Cancelar"/>
+
+                <Button fx:id="btnGuardar"
+                        text="Guardar"/>
+
+            </HBox>
+
+        </VBox>
+    </content>
+
+</ScrollPane>
