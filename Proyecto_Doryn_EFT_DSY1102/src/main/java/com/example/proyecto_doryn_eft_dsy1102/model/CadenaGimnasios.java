@@ -29,8 +29,8 @@ public class CadenaGimnasios extends Gimnasio {
     }
 
     public void setSucursales(int sucursales) {
-        if (sucursales < 1 || sucursales > 10000) {
-            throw new IllegalArgumentException("Sucursales fuera de rango");
+        if (sucursales < 2 || sucursales > 50) {
+            throw new IllegalArgumentException("La cantidad de sucursales debe estar entre 2 y 50.");
         }
         this.sucursales = sucursales;
     }
@@ -40,8 +40,8 @@ public class CadenaGimnasios extends Gimnasio {
     }
 
     public void setCantidadPlanes(int cantidadPlanes) {
-        if (cantidadPlanes < 1 || cantidadPlanes > 10000) {
-            throw new IllegalArgumentException("Planes fuera de rango");
+        if (cantidadPlanes < 1 || cantidadPlanes > 20) {
+            throw new IllegalArgumentException("La cantidad de planes debe estar entre 1 y 20.");
         }
         this.cantidadPlanes = cantidadPlanes;
     }
@@ -61,7 +61,7 @@ public class CadenaGimnasios extends Gimnasio {
 
     @Override
     public int calcularMensualidad() {
-        return 90000 + (sucursales - 1) * 20000
+        return 90000 + (sucursales - 2) * 20000
                 + (cantidadPlanes - 1) * 10000;
     }
 }

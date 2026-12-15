@@ -82,17 +82,20 @@ public abstract class Gimnasio implements GestionableEstado {
     }
 
     public void setCorreoContacto(String correoContacto) {
-        if (correoContacto == null || correoContacto.isBlank()) {
+        if (correoContacto == null) {
             throw new IllegalArgumentException("El correo de contacto debe tener un formato válido.");
         }
-        String correo = correoContacto.trim();
-        int posicionArroba = correo.indexOf('@');
-        int posicionPunto = correo.lastIndexOf('.');
-        if (posicionArroba <= 0 || correo.indexOf('@', posicionArroba + 1) >= 0
-                || posicionPunto < posicionArroba + 2 || posicionPunto == correo.length() - 1) {
+        String correoValidado = correoContacto.trim();
+        int posicionArroba = correoValidado.indexOf('@');
+        int posicionPunto = correoValidado.lastIndexOf('.');
+        if (correoValidado.length() > 150 || posicionArroba <= 0
+                || correoValidado.indexOf('@', posicionArroba + 1) >= 0
+                || posicionPunto < posicionArroba + 2
+                || posicionPunto == correoValidado.length() - 1
+                || correoValidado.contains(" ")) {
             throw new IllegalArgumentException("El correo de contacto debe tener un formato válido.");
         }
-        this.correoContacto = correo;
+        this.correoContacto = correoValidado;
     }
 
     public String getTelefonoContacto() {

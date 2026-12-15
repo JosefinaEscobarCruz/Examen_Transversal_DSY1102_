@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<ScrollPane fitToWidth="true" prefHeight="750" prefWidth="650" stylesheets="@doryn.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="com.example.proyecto_doryn_eft_dsy1102.controller.GimnasioFormController">
+<ScrollPane fitToWidth="true" prefHeight="750" prefWidth="650" stylesheets="@doryn.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21" fx:controller="com.example.proyecto_doryn_eft_dsy1102.controller.GimnasioFormController">
 
     <content>
         <VBox spacing="12" stylesheets="@doryn.css">
