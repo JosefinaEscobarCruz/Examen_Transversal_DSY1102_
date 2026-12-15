@@ -1,113 +1,95 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
 
-<ScrollPane xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.example.proyecto_doryn_eft_dsy1102.controller.GimnasioFormController"
-            fitToWidth="true"
-            prefWidth="650"
-            prefHeight="750"
-            stylesheets="@doryn.css">
+<ScrollPane fitToWidth="true" prefHeight="750" prefWidth="650" stylesheets="@doryn.css" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/26" fx:controller="com.example.proyecto_doryn_eft_dsy1102.controller.GimnasioFormController">
 
     <content>
-        <VBox spacing="12">
+        <VBox spacing="12" stylesheets="@doryn.css">
 
             <padding>
-                <Insets top="20" right="25"
-                        bottom="20" left="25"/>
+                <Insets bottom="20" left="25" right="25" top="20" />
             </padding>
 
-            <Label text="DORYN"
-                   style="-fx-font-size: 26px; -fx-font-weight: bold;"/>
+            <Label style="-fx-font-size: 26px; -fx-font-weight: bold;" text="DORYN" />
 
-            <Label fx:id="lblTitulo"
-                   text="Registro de gimnasio"
-                   style="-fx-font-size: 20px;"/>
+            <Label fx:id="lblTitulo" style="-fx-font-size: 20px;" text="Registro de gimnasio" />
 
-            <Separator/>
+            <Separator />
 
-            <Label text="Información general"
-                   style="-fx-font-weight: bold;"/>
+            <Label style="-fx-font-weight: bold;" text="Información general" />
 
-            <Label text="Código"/>
-            <TextField fx:id="txtCodigo"
-                       promptText="Código del gimnasio"/>
+            <Label text="Código" />
+            <TextField fx:id="txtCodigo" promptText="Código del gimnasio" />
 
-            <Label text="Nombre comercial"/>
-            <TextField fx:id="txtNombre"
-                       promptText="Nombre del gimnasio"/>
+            <Label text="Nombre comercial" />
+            <TextField fx:id="txtNombre" promptText="Nombre del gimnasio" />
 
-            <Label text="Dirección"/>
-            <TextField fx:id="txtDireccion"/>
+            <Label text="Dirección" />
+            <TextField fx:id="txtDireccion" />
 
-            <Label text="Correo de contacto"/>
-            <TextField fx:id="txtCorreo"/>
+            <Label text="Correo de contacto" />
+            <TextField fx:id="txtCorreo" />
 
-            <Label text="Teléfono"/>
-            <TextField fx:id="txtTelefono"/>
+            <Label text="Teléfono" />
+            <TextField fx:id="txtTelefono" />
 
-            <Label text="Fecha de incorporación"/>
-            <DatePicker fx:id="dpFecha"
-                        maxWidth="Infinity"/>
+            <Label text="Fecha de incorporación" />
+            <DatePicker fx:id="dpFecha" maxWidth="Infinity" />
 
-            <Label text="Propietario"/>
-            <ComboBox fx:id="cmbPropietario"
-                      promptText="Seleccionar propietario"
-                      maxWidth="Infinity"/>
+            <Label text="Propietario" />
+            <ComboBox fx:id="cmbPropietario" maxWidth="Infinity" promptText="Seleccionar propietario" />
 
-            <Label text="Tipo de gimnasio"/>
-            <ComboBox fx:id="cmbTipo"
-                      promptText="Seleccionar tipo"
-                      maxWidth="Infinity"/>
+            <Label text="Tipo de gimnasio" />
+            <ComboBox fx:id="cmbTipo" maxWidth="Infinity" promptText="Seleccionar tipo" />
 
-            <Separator/>
+            <Separator />
 
-            <VBox fx:id="panelIndependiente"
-                  spacing="8">
+            <VBox fx:id="panelIndependiente" spacing="8">
 
-                <Label text="Gimnasio independiente"
-                       style="-fx-font-weight: bold;"/>
+                <Label style="-fx-font-weight: bold;" text="Gimnasio independiente" />
 
-                <Label text="Superficie (m²)"/>
-                <TextField fx:id="txtSuperficie"/>
+                <Label text="Superficie (m²)" />
+                <TextField fx:id="txtSuperficie" />
 
-                <Label text="Capacidad máxima"/>
-                <TextField fx:id="txtCapacidad"/>
+                <Label text="Capacidad máxima" />
+                <TextField fx:id="txtCapacidad" />
 
             </VBox>
 
-            <VBox fx:id="panelCadena"
-                  spacing="8">
+            <VBox fx:id="panelCadena" spacing="8">
 
-                <Label text="Cadena de gimnasios"
-                       style="-fx-font-weight: bold;"/>
+                <Label style="-fx-font-weight: bold;" text="Cadena de gimnasios" />
 
-                <Label text="Cantidad de sucursales"/>
-                <TextField fx:id="txtSucursales"/>
+                <Label text="Cantidad de sucursales" />
+                <TextField fx:id="txtSucursales" />
 
-                <Label text="Cantidad de planes"/>
-                <TextField fx:id="txtPlanes"/>
+                <Label text="Cantidad de planes" />
+                <TextField fx:id="txtPlanes" />
 
-                <CheckBox fx:id="chkCentralizada"
-                          text="Administración centralizada"/>
+                <CheckBox fx:id="chkCentralizada" text="Administración centralizada" />
 
             </VBox>
 
-            <Separator/>
+            <Separator />
 
-            <Label fx:id="lblError"
-                   wrapText="true"
-                   style="-fx-text-fill: #dc2626;"/>
+            <Label fx:id="lblError" style="-fx-text-fill: #dc2626;" wrapText="true" />
 
-            <HBox spacing="10" alignment="CENTER_RIGHT">
+            <HBox alignment="CENTER_RIGHT" spacing="10">
 
-                <Button fx:id="btnCancelar"
-                        text="Cancelar"/>
+                <Button fx:id="btnCancelar" text="Cancelar" />
 
-                <Button fx:id="btnGuardar"
-                        text="Guardar"/>
+                <Button fx:id="btnGuardar" text="Guardar" />
 
             </HBox>
 

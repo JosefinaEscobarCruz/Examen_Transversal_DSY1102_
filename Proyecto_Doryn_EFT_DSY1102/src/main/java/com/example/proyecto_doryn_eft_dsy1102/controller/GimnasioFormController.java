@@ -96,7 +96,7 @@ public class GimnasioFormController {
 
             lblTitulo.setText("Editar gimnasio");
 
-            Gimnasio gimnasio = registro.gimnasio();
+            Gimnasio gimnasio = registro.getGimnasio();
 
             txtCodigo.setText(gimnasio.getCodigo());
             txtCodigo.setEditable(false);
@@ -108,7 +108,7 @@ public class GimnasioFormController {
 
             dpFecha.setValue(gimnasio.getFechaIncorporacion());
 
-            cmbPropietario.setValue(registro.propietario());
+            cmbPropietario.setValue(registro.getPropietario());
             cmbTipo.setValue(gimnasio.getTipo());
 
             if (gimnasio instanceof GimnasioIndependiente independiente) {
@@ -163,8 +163,10 @@ public class GimnasioFormController {
                         "Complete todos los campos obligatorios.");
             }
 
-            if (!txtCorreo.getText().matches(
-                    "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$")) {
+            String correo = txtCorreo.getText().trim();
+
+            if (correo.isEmpty() || !correo.contains("@")
+                    || !correo.contains(".")) {
 
                 throw new IllegalArgumentException(
                         "Ingrese un correo electrónico válido.");
@@ -222,7 +224,7 @@ public class GimnasioFormController {
                 );
             }
             if (registroOriginal != null) {
-                switch (registroOriginal.gimnasio().getEstado()) {
+                switch (registroOriginal.getGimnasio().getEstado()) {
                     case "Activo" -> gimnasio.activar();
                     case "Suspendido" -> {
                         gimnasio.activar();
