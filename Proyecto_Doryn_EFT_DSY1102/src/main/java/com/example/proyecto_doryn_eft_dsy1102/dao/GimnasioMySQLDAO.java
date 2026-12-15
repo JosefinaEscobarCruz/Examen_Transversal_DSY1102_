@@ -36,7 +36,10 @@ public class GimnasioMySQLDAO implements GimnasioDAO {
             sentencia.setString(8, gimnasio.getEstado());
             sentencia.setString(9, gimnasio.getTipo());
 
-            if (gimnasio instanceof GimnasioIndependiente independiente) {
+            if (gimnasio instanceof GimnasioIndependiente) {
+
+                GimnasioIndependiente independiente =
+                        (GimnasioIndependiente) gimnasio;
 
                 sentencia.setInt(10, independiente.getSuperficieMetrosCuadrados());
                 sentencia.setInt(11, independiente.getCapacidadMaximaPersonas());
@@ -44,7 +47,8 @@ public class GimnasioMySQLDAO implements GimnasioDAO {
                 sentencia.setNull(13, Types.BOOLEAN);
                 sentencia.setNull(14, Types.INTEGER);
 
-            } else if (gimnasio instanceof CadenaGimnasios cadena) {
+            } else if (gimnasio instanceof CadenaGimnasios) {
+                CadenaGimnasios cadena = (CadenaGimnasios) gimnasio;
 
                 sentencia.setNull(10, Types.INTEGER);
                 sentencia.setNull(11, Types.INTEGER);
@@ -89,7 +93,8 @@ public class GimnasioMySQLDAO implements GimnasioDAO {
             sentencia.setString(7, gimnasio.getEstado());
             sentencia.setString(8, gimnasio.getTipo());
 
-            if (gimnasio instanceof GimnasioIndependiente independiente) {
+            if (gimnasio instanceof GimnasioIndependiente) {
+                GimnasioIndependiente independiente = (GimnasioIndependiente) gimnasio;
 
                 sentencia.setInt(9, independiente.getSuperficieMetrosCuadrados());
                 sentencia.setInt(10, independiente.getCapacidadMaximaPersonas());
@@ -97,7 +102,8 @@ public class GimnasioMySQLDAO implements GimnasioDAO {
                 sentencia.setNull(12, Types.BOOLEAN);
                 sentencia.setNull(13, Types.INTEGER);
 
-            } else if (gimnasio instanceof CadenaGimnasios cadena) {
+            } else if (gimnasio instanceof CadenaGimnasios) {
+                CadenaGimnasios cadena = (CadenaGimnasios) gimnasio;
 
                 sentencia.setNull(9, Types.INTEGER);
                 sentencia.setNull(10, Types.INTEGER);

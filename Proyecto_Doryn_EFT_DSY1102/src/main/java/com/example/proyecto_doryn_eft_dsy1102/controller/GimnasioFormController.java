@@ -111,7 +111,8 @@ public class GimnasioFormController {
             cmbPropietario.setValue(registro.getPropietario());
             cmbTipo.setValue(gimnasio.getTipo());
 
-            if (gimnasio instanceof GimnasioIndependiente independiente) {
+            if (gimnasio instanceof GimnasioIndependiente) {
+                GimnasioIndependiente independiente= (GimnasioIndependiente) gimnasio;
 
                 txtSuperficie.setText(String.valueOf(
                         independiente.getSuperficieMetrosCuadrados()));
@@ -119,7 +120,8 @@ public class GimnasioFormController {
                 txtCapacidad.setText(String.valueOf(
                         independiente.getCapacidadMaximaPersonas()));
 
-            } else if (gimnasio instanceof CadenaGimnasios cadena) {
+            } else if (gimnasio instanceof CadenaGimnasios) {
+                CadenaGimnasios cadena = (CadenaGimnasios) gimnasio;
 
                 txtSucursales.setText(String.valueOf(
                         cadena.getSucursales()));
@@ -225,16 +227,26 @@ public class GimnasioFormController {
             }
             if (registroOriginal != null) {
                 switch (registroOriginal.getGimnasio().getEstado()) {
-                    case "Activo" -> gimnasio.activar();
-                    case "Suspendido" -> {
+
+                    case "Activo":
+                        gimnasio.activar();
+                        break;
+
+                    case "Suspendido":
                         gimnasio.activar();
                         gimnasio.suspender();
-                    }
-                    case "Dado de baja" -> gimnasio.darDeBaja();
-                    case "Pendiente de aprobación" -> {
-                    }
-                    default -> throw new IllegalStateException(
-                            "Estado del gimnasio desconocido.");
+                        break;
+
+                    case "Dado de baja":
+                        gimnasio.darDeBaja();
+                        break;
+
+                    case "Pendiente de aprobación":
+                        break;
+
+                    default:
+                        throw new IllegalStateException(
+                                "Estado del gimnasio desconocido.");
                 }
             }
 
