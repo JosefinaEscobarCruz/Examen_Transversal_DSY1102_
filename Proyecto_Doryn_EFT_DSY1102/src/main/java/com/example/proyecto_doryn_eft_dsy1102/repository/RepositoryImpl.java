@@ -3,10 +3,10 @@ package com.example.proyecto_doryn_eft_dsy1102.repository;
 import com.example.proyecto_doryn_eft_dsy1102.dao.GimnasioDAO;
 import com.example.proyecto_doryn_eft_dsy1102.dao.GimnasioMySQLDAO;
 import com.example.proyecto_doryn_eft_dsy1102.dao.PersistenciaException;
-import com.example.proyecto_doryn_eft_dsy1102.model.RegistroGimnasio;
-
 import com.example.proyecto_doryn_eft_dsy1102.dao.PropietarioDAO;
 import com.example.proyecto_doryn_eft_dsy1102.dao.PropietarioMySQLDAO;
+
+import com.example.proyecto_doryn_eft_dsy1102.model.RegistroGimnasio;
 import com.example.proyecto_doryn_eft_dsy1102.model.Propietario;
 
 import java.util.List;
@@ -21,6 +21,7 @@ public class RepositoryImpl implements Repository {
         this.gimnasioDAO = new GimnasioMySQLDAO();
         this.propietarioDAO = new PropietarioMySQLDAO();
     }
+
     @Override
     public List<RegistroGimnasio> listarGimnasios() {
         try {
@@ -30,6 +31,7 @@ public class RepositoryImpl implements Repository {
                     "No fue posible listar los gimnasios.", e);
         }
     }
+
     @Override
     public Optional<RegistroGimnasio> buscarGimnasio(String codigo) {
         try {
@@ -39,6 +41,7 @@ public class RepositoryImpl implements Repository {
                     "No fue posible buscar el gimnasio.", e);
         }
     }
+
     @Override
     public void agregarGimnasio(RegistroGimnasio registro) {
         try {
@@ -68,20 +71,24 @@ public class RepositoryImpl implements Repository {
                     "No fue posible eliminar el gimnasio.", e);
         }
     }
+
     @Override
     public int calcularMensualidad(RegistroGimnasio registro) {
 
         int mensualidadBase =
-                registro.gimnasio().calcularMensualidad();
+                registro.getGimnasio().calcularMensualidad();
 
         String rutPropietario =
-                registro.propietario().getRut();
+                registro.getPropietario().getRut();
 
-        long cantidadGimnasios = listarGimnasios()
-                .stream()
-                .filter(r -> r.propietario()
-                        .getRut().equals(rutPropietario))
-                .count();
+        int cantidadGimnasios = 0;
+
+        for (RegistroGimnasio r : listarGimnasios()) {
+
+            if (r.getPropietario().getRut().equals(rutPropietario)) {
+                cantidadGimnasios++;
+            }
+        }
 
         if (cantidadGimnasios >= 3) {
             return (int) Math.round(mensualidadBase * 0.90);
@@ -89,6 +96,7 @@ public class RepositoryImpl implements Repository {
 
         return mensualidadBase;
     }
+
     @Override
     public List<Propietario> listarPropietarios() {
         try {

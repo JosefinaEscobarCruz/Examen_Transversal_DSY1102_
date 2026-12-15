@@ -53,11 +53,11 @@ public class MainController {
                 "Todos", "Gimnasio Independiente", "Cadena de Gimnasios"));
         cbTipo.setValue("Todos");
 
-        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().gimnasio().getCodigo()));
-        colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().gimnasio().getNombreComercial()));
-        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().gimnasio().getTipo()));
-        colPropietario.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().propietario().getNombre()));
-        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().gimnasio().getEstado()));
+        colCodigo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getGimnasio().getCodigo()));
+        colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getGimnasio().getNombreComercial()));
+        colTipo.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getGimnasio().getTipo()));
+        colPropietario.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getPropietario().getNombre()));
+        colEstado.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getGimnasio().getEstado()));
         colMensualidad.setCellValueFactory(c -> new SimpleStringProperty(
                 formatearMensualidad(calcularMensualidad(c.getValue()))));
 
@@ -99,16 +99,16 @@ public class MainController {
         String texto = txtBuscar.getText() == null ? "" : txtBuscar.getText().trim().toLowerCase();
 
         gimnasiosFiltrados.setPredicate(registro -> {
-            String codigo = registro.gimnasio().getCodigo().toLowerCase();
-            String nombrePropietario = registro.propietario().getNombre().toLowerCase();
+            String codigo = registro.getGimnasio().getCodigo().toLowerCase();
+            String nombrePropietario = registro.getPropietario().getNombre().toLowerCase();
             boolean coincideBusqueda = texto.isEmpty()
                     || codigo.contains(texto)
                     || nombrePropietario.contains(texto);
             boolean coincideTipo = tipo == null || "Todos".equals(tipo)
                     || ("Gimnasio Independiente".equals(tipo)
-                    && registro.gimnasio() instanceof GimnasioIndependiente)
+                    && registro.getGimnasio() instanceof GimnasioIndependiente)
                     || ("Cadena de Gimnasios".equals(tipo)
-                    && registro.gimnasio() instanceof CadenaGimnasios);
+                    && registro.getGimnasio() instanceof CadenaGimnasios);
             return coincideBusqueda && coincideTipo;
         });
     }
@@ -127,13 +127,13 @@ public class MainController {
 
         Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
         confirmacion.setTitle("Confirmar eliminación");
-        confirmacion.setHeaderText("Eliminar " + seleccionado.gimnasio().getNombreComercial());
+        confirmacion.setHeaderText("Eliminar " + seleccionado.getGimnasio().getNombreComercial());
         confirmacion.setContentText("¿Deseas eliminar el gimnasio "
-                + seleccionado.gimnasio().getCodigo() + "?");
+                + seleccionado.getGimnasio().getCodigo() + "?");
         Optional<ButtonType> respuesta = confirmacion.showAndWait();
         if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
             try {
-                repository.eliminarGimnasio(seleccionado.gimnasio().getCodigo());
+                repository.eliminarGimnasio(seleccionado.getGimnasio().getCodigo());
                 cargarTabla();
                 mostrarMensaje("Gimnasio eliminado correctamente.");
             } catch (RuntimeException e) {
@@ -144,7 +144,7 @@ public class MainController {
 
     private int calcularMensualidad(RegistroGimnasio registro) {
         if (repository == null) {
-            return registro.gimnasio().calcularMensualidad();
+            return registro.getGimnasio().calcularMensualidad();
         }
         return repository.calcularMensualidad(registro);
     }

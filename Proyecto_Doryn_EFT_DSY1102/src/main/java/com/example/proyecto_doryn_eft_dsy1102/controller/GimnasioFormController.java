@@ -96,7 +96,7 @@ public class GimnasioFormController {
 
             lblTitulo.setText("Editar gimnasio");
 
-            Gimnasio gimnasio = registro.gimnasio();
+            Gimnasio gimnasio = registro.getGimnasio();
 
             txtCodigo.setText(gimnasio.getCodigo());
             txtCodigo.setEditable(false);
@@ -108,7 +108,7 @@ public class GimnasioFormController {
 
             dpFecha.setValue(gimnasio.getFechaIncorporacion());
 
-            cmbPropietario.setValue(registro.propietario());
+            cmbPropietario.setValue(registro.getPropietario());
             cmbTipo.setValue(gimnasio.getTipo());
 
             if (gimnasio instanceof GimnasioIndependiente independiente) {
@@ -223,7 +223,7 @@ public class GimnasioFormController {
             }
             if (registroOriginal != null) {
 
-                switch (registroOriginal.gimnasio().getEstado().toString()
+                switch (registroOriginal.getGimnasio().getEstado().toString()
                         .toUpperCase(java.util.Locale.ROOT)) {
 
                     case "ACTIVO" -> gimnasio.activar();

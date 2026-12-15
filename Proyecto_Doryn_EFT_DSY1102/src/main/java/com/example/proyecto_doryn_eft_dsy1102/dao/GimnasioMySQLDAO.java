@@ -24,10 +24,10 @@ public class GimnasioMySQLDAO implements GimnasioDAO {
         try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
-            Gimnasio gimnasio = registro.gimnasio();
+            Gimnasio gimnasio = registro.getGimnasio();
 
             sentencia.setString(1, gimnasio.getCodigo());
-            sentencia.setInt(2, registro.propietario().getId());
+            sentencia.setInt(2, registro.getPropietario().getId());
             sentencia.setString(3, gimnasio.getNombreComercial());
             sentencia.setString(4, gimnasio.getDireccion());
             sentencia.setString(5, gimnasio.getCorreoContacto());
@@ -61,7 +61,7 @@ public class GimnasioMySQLDAO implements GimnasioDAO {
         } catch (SQLException e) {
             throw new PersistenciaException(
                     "No fue posible insertar el gimnasio.", e);
-        }
+           }
     }
     @Override
     public void actualizar(RegistroGimnasio registro) throws PersistenciaException {
@@ -78,9 +78,9 @@ public class GimnasioMySQLDAO implements GimnasioDAO {
         try (Connection conexion = ConexionBD.getConnection();
              PreparedStatement sentencia = conexion.prepareStatement(sql)) {
 
-            Gimnasio gimnasio = registro.gimnasio();
+            Gimnasio gimnasio = registro.getGimnasio();
 
-            sentencia.setInt(1, registro.propietario().getId());
+            sentencia.setInt(1, registro.getPropietario().getId());
             sentencia.setString(2, gimnasio.getNombreComercial());
             sentencia.setString(3, gimnasio.getDireccion());
             sentencia.setString(4, gimnasio.getCorreoContacto());
