@@ -96,7 +96,7 @@ public class GimnasioFormController {
 
             lblTitulo.setText("Editar gimnasio");
 
-            Gimnasio gimnasio = registro.getGimnasio();
+            Gimnasio gimnasio = registro.gimnasio();
 
             txtCodigo.setText(gimnasio.getCodigo());
             txtCodigo.setEditable(false);
@@ -108,7 +108,7 @@ public class GimnasioFormController {
 
             dpFecha.setValue(gimnasio.getFechaIncorporacion());
 
-            cmbPropietario.setValue(registro.getPropietario());
+            cmbPropietario.setValue(registro.propietario());
             cmbTipo.setValue(gimnasio.getTipo());
 
             if (gimnasio instanceof GimnasioIndependiente independiente) {
@@ -222,22 +222,15 @@ public class GimnasioFormController {
                 );
             }
             if (registroOriginal != null) {
-
-                switch (registroOriginal.getGimnasio().getEstado().toString()
-                        .toUpperCase(java.util.Locale.ROOT)) {
-
-                    case "ACTIVO" -> gimnasio.activar();
-
-                    case "SUSPENDIDO" -> {
+                switch (registroOriginal.gimnasio().getEstado()) {
+                    case "Activo" -> gimnasio.activar();
+                    case "Suspendido" -> {
                         gimnasio.activar();
                         gimnasio.suspender();
                     }
-
-                    case "BAJA" -> gimnasio.darDeBaja();
-
-                    case "PENDIENTE" -> {
+                    case "Dado de baja" -> gimnasio.darDeBaja();
+                    case "Pendiente de aprobación" -> {
                     }
-
                     default -> throw new IllegalStateException(
                             "Estado del gimnasio desconocido.");
                 }
