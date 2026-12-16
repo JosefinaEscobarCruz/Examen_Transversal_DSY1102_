@@ -92,6 +92,7 @@ public class MainController {
         }
         try {
             List<RegistroGimnasio> lista = repository.listarGimnasios();
+            tablaGimnasios.getSelectionModel().clearSelection();
             gimnasios.setAll(lista);
             aplicarFiltros();
             actualizarBotonesEstado();
