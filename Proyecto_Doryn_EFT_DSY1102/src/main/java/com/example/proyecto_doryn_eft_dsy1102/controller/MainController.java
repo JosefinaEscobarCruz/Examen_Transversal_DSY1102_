@@ -41,6 +41,9 @@ public class MainController {
     @FXML private TableColumn<RegistroGimnasio, String> colEstado;
     @FXML private TableColumn<RegistroGimnasio, String> colMensualidad;
     @FXML private Button btnEliminar;
+    @FXML private Button btnActivar;
+    @FXML private Button btnSuspender;
+    @FXML private Button btnDarDeBaja;
     @FXML private Label lblMensaje;
 
     private final ObservableList<RegistroGimnasio> gimnasios = FXCollections.observableArrayList();
@@ -67,6 +70,9 @@ public class MainController {
         tablaGimnasios.setItems(gimnasiosOrdenados);
         tablaGimnasios.setPlaceholder(new Label("No hay gimnasios para mostrar."));
         btnEliminar.disableProperty().bind(tablaGimnasios.getSelectionModel().selectedItemProperty().isNull());
+        tablaGimnasios.getSelectionModel().selectedItemProperty().addListener(
+                (observable, anterior, actual) -> actualizarBotonesEstado());
+        actualizarBotonesEstado();
 
         txtBuscar.textProperty().addListener((observable, anterior, actual) -> aplicarFiltros());
         cbTipo.valueProperty().addListener((observable, anterior, actual) -> aplicarFiltros());
@@ -88,6 +94,7 @@ public class MainController {
             List<RegistroGimnasio> lista = repository.listarGimnasios();
             gimnasios.setAll(lista);
             aplicarFiltros();
+            actualizarBotonesEstado();
             mostrarMensaje(lista.size() + " gimnasios cargados.");
         } catch (RuntimeException e) {
             mostrarMensaje("No fue posible cargar los gimnasios: " + e.getMessage());
@@ -140,6 +147,80 @@ public class MainController {
                 mostrarMensaje("No fue posible eliminar el gimnasio: " + e.getMessage());
             }
         }
+    }
+
+    @FXML
+    private void onActivar() {
+        cambiarEstado("activar");
+    }
+
+    @FXML
+    private void onSuspender() {
+        cambiarEstado("suspender");
+    }
+
+    @FXML
+    private void onDarDeBaja() {
+        RegistroGimnasio seleccionado = tablaGimnasios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Selecciona un gimnasio para dar de baja.");
+            return;
+        }
+
+        Alert confirmacion = new Alert(Alert.AlertType.CONFIRMATION);
+        confirmacion.setTitle("Confirmar baja");
+        confirmacion.setHeaderText("Dar de baja " + seleccionado.getGimnasio().getNombreComercial());
+        confirmacion.setContentText("¿Deseas dar de baja el gimnasio "
+                + seleccionado.getGimnasio().getCodigo() + "?");
+        Optional<ButtonType> respuesta = confirmacion.showAndWait();
+        if (respuesta.isPresent() && respuesta.get() == ButtonType.OK) {
+            cambiarEstado("dar de baja");
+        }
+    }
+
+    private void cambiarEstado(String accion) {
+        RegistroGimnasio seleccionado = tablaGimnasios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Selecciona un gimnasio para cambiar su estado.");
+            return;
+        }
+        if (repository == null) {
+            mostrarMensaje("Repository pendiente de conectar.");
+            return;
+        }
+
+        try {
+            if ("activar".equals(accion)) {
+                seleccionado.getGimnasio().activar();
+            } else if ("suspender".equals(accion)) {
+                seleccionado.getGimnasio().suspender();
+            } else if ("dar de baja".equals(accion)) {
+                seleccionado.getGimnasio().darDeBaja();
+            }
+
+            repository.actualizarGimnasio(seleccionado);
+            cargarTabla();
+            mostrarMensaje("Estado actualizado correctamente.");
+        } catch (RuntimeException e) {
+            cargarTabla();
+            mostrarMensaje("No fue posible cambiar el estado: " + e.getMessage());
+        }
+    }
+
+    private void actualizarBotonesEstado() {
+        RegistroGimnasio seleccionado = tablaGimnasios.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            btnActivar.setDisable(true);
+            btnSuspender.setDisable(true);
+            btnDarDeBaja.setDisable(true);
+            return;
+        }
+
+        String estado = seleccionado.getGimnasio().getEstado();
+        btnActivar.setDisable(!"Pendiente de aprobación".equals(estado)
+                && !"Suspendido".equals(estado));
+        btnSuspender.setDisable(!"Activo".equals(estado));
+        btnDarDeBaja.setDisable("Dado de baja".equals(estado));
     }
 
     private int calcularMensualidad(RegistroGimnasio registro) {

@@ -42,6 +42,9 @@
         <Button text="Agregar gimnasio" onAction="#onAgregar"/>
         <Button text="Editar gimnasio" onAction="#onEditar"/>
         <Button fx:id="btnEliminar" text="Eliminar gimnasio" onAction="#onEliminar" styleClass="danger-button"/>
+        <Button fx:id="btnActivar" text="Activar" onAction="#onActivar"/>
+        <Button fx:id="btnSuspender" text="Suspender" onAction="#onSuspender"/>
+        <Button fx:id="btnDarDeBaja" text="Dar de baja" onAction="#onDarDeBaja" styleClass="danger-button"/>
         <Label fx:id="lblMensaje" text="" styleClass="status-message" HBox.hgrow="ALWAYS"/>
     </HBox>
 </VBox>
